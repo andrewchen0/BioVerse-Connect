@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <title>BioVerse Connect</title>
+        <meta charset="utf-8" />
+        <link rel="stylesheet" href="style.css" />
+    </head>
+
+    <body>
+        <main id="login-page">
+            <section class="login-container">
+                <img src="logo.png" class="logo" id="app-challenge-logo" />
+                <h1 class="login-title">BioVerse Connect Login</h1>
+                <form class="login-form">
+                    <label for="username">Username:</label><br />
+                    <input type="text" id="username" placeholder="Enter your username" required /><br />
+                    <label for="password">Password:</label><br />
+                    <input type="password" id="password" placeholder="Enter your password" required /><br />
+                    <button type="submit" id="login-button">Login</button>
+                </form>
+                <p class="login-footer"> Don't have an account?
+                    <a href="#" id="signup-link">Sign up here</a>
+                </p>
+            </section>
+        </main>
+        <main id="signup-page" class="hidden">
+            <section class="signup-container">
+                <img src="logo.png" class="logo" id="app-challenge-logo" />
+                <h1 class="signup-title" id="signup-title">BioVerse Connect Signup</h1>
+                <form class="signup-form">
+                    <label for="signup-username">Username:</label><br />
+                    <input type="text" id="signup-username" placeholder="Enter your new username" required /><br />
+                    <label for="signup-password">Password:</label><br />
+                    <input type="password" id="signup-password" placeholder="Enter your new password" required /><br />
+                    <button type="submit" id="signup-button">Sign up</button>
+                </form>
+            </section>
+        </main>
+        <main id="dashboard-page" class="hidden">
+            <section class="dashboard-header">
+                <h1 class="dashboard-title">BioVerse Connect Dashboard</h1>
+                <img src="logo.png" class="logo-dashboard" id="app-challenge-logo-dashboard" />
+                <input type="text" class="search-bar" id="search-bar-input" placeholder="Search posts..." />
+                <button class="logout-button" id="logout-button">Logout</button>
+            </section>
+            <section class="dashboard-container">
+                <div class="dashboard-content" id="posts-container"></div>
+                <a href="#" class="load-more-posts" id="load-more-posts-link">Load More Posts</a>
+            </section>
+            <template id="dashboard-post-template">
+                <div class="post-container">
+                    <h2 class="post-header" id="post-title"><span id="post-title-text"></span></h2>
+                    <span class="post-authors" id="post-researchers"></span>
+                    <div class="post-content" id="post-content-container">
+                        <span id="post-text"></span>
+                        <a href="#" class="read-full-post" id="read-full-post-link"> Read Full Post</a>
+                    </div>
+                    <div class="post-interactions">
+                        <button class="like-button" data-liked="false">♡ <span class="like-count">0</span></button>
+                        <span class="comment-count">💬 0 comments</span>
+                    </div>
+                </div>
+            </template>
+        </main>
+        <main id="full-post-page" class="hidden">
+            <section class="full-post-header">
+                <button class="back-button" id="back-to-dashboard-link">Back to Dashboard</button>
+                <h1 class="full-post-header-title">BioVerse Connect Viewer</h1>
+                <img src="logo.png" class="logo-post" id="app-challenge-logo-post" />
+            </section>
+            <section class="full-post-content" id="full-post-container">
+                <h1 class="full-post-title" id="full-post-title-header">
+                    <span id="full-post-title-text"></span>
+                </h1>
+                <div class="full-post-body" id="full-post-details">
+                    <div class="full-post-authors" id="full-post-authors-container">
+                        <h1 class="full-post-authors-label">Authors:</h1>
+                        <span id="full-post-authors-text"></span>
+                    </div>
+                    <div class="full-paper-button-container" id="full-paper-button-container">
+                        <h1 class="full-paper-button-label">Paper:</h1>
+                        <span class="full-paper-button" id="full-paper-button-body"></span>
+                    </div>
+                    <div class="full-post-abstract" id="full-post-abstract-container">
+                        <h1 class="full-post-abstract-label">Abstract:</h1>
+                        <span id="full-post-abstract-text"></span>
+                    </div>
+                </div>
+            </section>
+            <section class="comments-section">
+                <h2 class="comments-title">Comments</h2>
+                <div class="comments-container" id="comments-container"></div>
+                <form class="comment-form" id="comment-form">
+                    <textarea id="comment-input" placeholder="Write your comment here..." required></textarea>
+                    <button type="submit" id="submit-comment-button">Submit Comment</button>
+                </form>
+                <template class="comment-template" id="comment-template-body">
+                    <div class="comment-container">
+                        <span class="comment-author" id="comment-author"></span>
+                        <span class="comment-text" id="comment-text"></span>
+                    </div>
+                </template>
+            </section>
+    <script src="data.js"></script>
+    <script src="index.js"></script>
+    </body>
+</html>
